@@ -1,0 +1,11 @@
+{
+  "name": "taskflow-todo-app-buggy",
+  "version": "1.0.0",
+  "description": "Interactive Todo App — buggy build for evaluation testing",
+  "scripts": {
+    "start": "npx serve . --listen 8080"
+  },
+  "devDependencies": {
+    "serve": "^14.2.3"
+  }
+}

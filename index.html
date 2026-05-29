@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">◈ TaskFlow</div>
+      <div id="stats-text">0 tasks</div>
+    </header>
+
+    <main class="main">
+      <!-- BUG 1: form has no id, input uses wrong type attribute -->
+      <section class="input-section">
+        <div class="todo-form">
+          <input
+            type="search"
+            id="todo-input"
+            placeholder="Add a new task…"
+            autocomplete="off"
+          />
+          <!-- BUG 2: button type is "reset" not "submit", and has no click handler wired -->
+          <button type="reset" id="add-btn">Add</button>
+        </div>
+      </section>
+
+      <section class="filter-section">
+        <!-- BUG 3: filter buttons use data-type instead of data-filter -->
+        <div class="filter-group">
+          <button class="filter-btn active" data-type="all">All</button>
+          <button class="filter-btn" data-type="active">Active</button>
+          <button class="filter-btn" data-type="completed">Completed</button>
+        </div>
+        <button id="clear-completed-btn" class="clear-btn">Clear completed</button>
+      </section>
+
+      <section class="list-section">
+        <!-- BUG 4: uses <div> instead of <ul> — Playwright selects ul -->
+        <div id="todo-list"></div>
+        <div id="empty-state" class="empty-state">
+          <p>Nothing here. Add a task above.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
